@@ -1,0 +1,76 @@
+{
+  "config_hash": "4fe6b7dbb50309581e34d116c1c984fe807bf94ac90baa8fdc8c8e46e4ff4894",
+  "config": {
+    "experiment_name": "V4_CorrectedNRP_8to1_HN20pct_FocalA1-2_Gamma2_BNRecal_E15_20261101_IOFIX_v1",
+    "code_version": "nsv4_8to1_local_hdf5_io_cache_20261101_v1",
+    "seed": 20261101,
+    "architecture": "V4 MultiRepEEGModel, 409154 parameters",
+    "preprocessing": "NRP-2026_preprocessed_v2_quality_aware_policy_v3_20261018",
+    "logical_split": "CHB01-CHB16 train; CHB17-CHB20 validation; CHB21-CHB24 not accessed",
+    "sampling": {
+      "negative_to_positive": "8:1",
+      "all_positive_windows_per_epoch": 9233,
+      "negative_windows_per_epoch": 73864,
+      "hard_negative_target_fraction_of_negative_budget": 0.2,
+      "random_negative_floor_per_recording": 50,
+      "hard_candidate_interval_seconds": 12,
+      "hard_global_top_fraction": 0.2,
+      "hard_max_per_recording": 60,
+      "hard_max_subject_pool_share": 0.12,
+      "hard_pool_max_draw_fraction": 0.5,
+      "hard_guard_window_start_distance_seconds": 15,
+      "hard_jitter_seconds": 3,
+      "hard_refresh_epochs": [
+        1,
+        4,
+        7,
+        10,
+        13
+      ]
+    },
+    "loss": {
+      "name": "class-indexed focal loss",
+      "alpha": [
+        1,
+        2
+      ],
+      "gamma": 2,
+      "pt_from_unweighted_log_softmax": true,
+      "reduction": "mean"
+    },
+    "optimizer": {
+      "name": "AdamW",
+      "fresh_state": true,
+      "peak_lr": 0.0001,
+      "start_lr": 0.00001,
+      "min_lr": 0.00001,
+      "weight_decay": 0.001,
+      "warmup_epochs": 1,
+      "cosine_epochs": 14
+    },
+    "training": {
+      "max_epochs": 15,
+      "batch_size": 32,
+      "validation_batch_size": 128,
+      "gradient_accumulation": 1,
+      "gradient_clip_norm": 0.5,
+      "amp": "FP16 autocast with GradScaler; loss FP32"
+    },
+    "batchnorm": {
+      "frozen_during_gradient_training": true,
+      "recalibrate_before_validation_each_epoch": true,
+      "calibration_windows": 16000,
+      "calibration_batch_size": 64,
+      "dropout_off_during_calibration": true,
+      "calibration_sample_fixed_across_epochs": true
+    },
+    "checkpoint_policy": "completed epochs only; no batch-level checkpoint writes",
+    "checkpoint_source_relative_to_runs_root": "V4_MultiRepEEG_correctedV5_legacyCHBsplit_MIXEDRECORD_COLAB_SINGLEGPU_seed20261030/V4_Epoch19_Stage1_BN_Diagnostic_REUSED_INDEX/epoch19_bn_recalibrated_checkpoint.pt",
+    "index_file_relative_to_runs_root": "V4_MultiRepEEG_correctedV5_legacyCHBsplit_MIXEDRECORD_COLAB_SINGLEGPU_seed20261030/legacy_train_validation_indices.npz",
+    "hdf5_cache_bytes": 8388608,
+    "hdf5_cache_handles": 48,
+    "local_hdf5_cache": "/content/neurosentinel_v4_corrected_v5_hdf5_cache",
+    "batchnorm_window_cache": "local memory-mapped float32 array; exact saved 16000 row sample",
+    "test_set_used": false
+  }
+}

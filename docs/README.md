@@ -1,13 +1,7 @@
-# docs/
+# Documentation
 
-This directory contains reference documentation for the NeuroSentinel AI project.
+- [Research implementation](../research/README.md)
+- [Backend setup](../neurosentinel-backend/README.md)
+- [Database schema](supabase_schema.sql)
 
-| File | Description |
-|---|---|
-| [technical_guide.md](technical_guide.md) | Deep-dive technical reference — ML pipeline, model architecture, training config, post-processing, evaluation metrics, API endpoints, and deployment decisions. 1,200+ lines. |
-| [system_architecture.png](system_architecture.png) | Full end-to-end system architecture diagram covering all 7 pipeline stages |
-| [supabase_schema.sql](supabase_schema.sql) | PostgreSQL schema for Supabase — apply this to initialise the database for a fresh deployment |
-
----
-
-For the quick-start guide and project overview, see the [root README](../README.md).
+Application deployment instructions will be updated after the research checkpoint and inference pipeline are synchronized.
