@@ -8,7 +8,8 @@ Model: **NeuroSentinel V4 Multi-Representation EEG Fusion Network** (409,154 tra
 | model.py | Fusion-network architecture |
 | training_config.json | Recorded subsequent-stage optimization configuration |
 | initialization_config.json | Recorded initialization-stage configuration |
-| training_reproduction.ipynb | Full-network reproduction using the saved initialization and archived training-only hard-negative pools |
+| initialization.ipynb | Original initialization-stage training and BN recalibration |
+| training.ipynb | Original 15-epoch 8:1 training cell with dynamic hard-negative mining and checkpoint resume |
 | evaluation.ipynb | Frozen prediction replay, metrics and post-processing ablations |
 | evaluation_figures.ipynb | Original selected-cohort evaluation figure code |
 | postprocessing.py | Score refinement and reconstructed event scorer |
@@ -16,7 +17,9 @@ Model: **NeuroSentinel V4 Multi-Representation EEG Fusion Network** (409,154 tra
 
 Run preprocessing only when the audited mapping, quality, split and annotation sidecars are available. Training and evaluation require the frozen indexes, checkpoint, prediction archives and training-only hard-negative pools. Original storage filenames are preserved for compatibility. These data artifacts are not bundled.
 
-The reported checkpoint was obtained using two training stages. The initialization and subsequent optimization configurations are preserved. The exact executed training source has not been recovered; the recorded November 1 artifacts were named `NeuroSentinel_V4_8to1_IOFIX_Training_Cell_v3.py` and `NeuroSentinel_V4_8to1_IOFIX_Resume_After_Disk_Check.py`. The reproduction notebook uses archived hard-negative pools and block-mixed batches and must not be treated as the original dynamic-mining implementation or an independently reproduced result. The architecture comparisons use six epochs with validation at epochs 3 and 6; initialization differs by architecture.
+The reported checkpoint was obtained using two training stages. The recovered Colab source includes the initialization, BN recalibration and restart-safe 15-epoch optimization cells. The optimization stage performs train-only hard-negative mining, jitter, globally shuffled batches, frozen BN during gradient updates, and train-only BN recalibration before validation. The final saved cell uses a temporary local SSD epoch cache; the first epoch used the earlier direct loader. The training monitor selected epoch 15 by AP, while the reported epoch 6 was selected separately by validation event metrics. The architecture comparisons use six epochs with validation at epochs 3 and 6; initialization differs by architecture.
+
+See [training verification](training_verification.md) for the source and artifact checks.
 
 ## Evaluation
 

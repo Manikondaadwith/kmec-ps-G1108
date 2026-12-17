@@ -25,6 +25,15 @@
     "preprocessing": "extracted from original Colab notebook",
     "evaluation_figures": "extracted from original Colab notebook",
     "architecture_ablation": "current Colab source, outputs removed",
-    "training": "recorded configuration and reconstructed replay; exact executed source unavailable"
+    "training": "Original completed-run restart-safe Colab cell recovered; earlier and final versions have identical common function/class definitions",
+    "initialization": "Original initialization-stage training and BN calibration cells recovered"
+  },
+  "training_source": {
+    "notebook": "Untitled0.ipynb",
+    "source_cell_index_zero_based": 24,
+    "source_sha256": "a158cac820ebf0839365998e9026d2cc3c7fc7695cadee877e54db7a8f241f52",
+    "initialization_cell_sha256": "23f2cbf24921667128fbe52b5359e797080541df3b9e788ccbe8a82754e0effc",
+    "bn_initialization_cell_sha256": "8d95948109d6f2acd77bdf927a34f5e294b4caea49bc0163e65a3cc33e942afe",
+    "config_hash": "4fe6b7dbb50309581e34d116c1c984fe807bf94ac90baa8fdc8c8e46e4ff4894"
   }
 }
