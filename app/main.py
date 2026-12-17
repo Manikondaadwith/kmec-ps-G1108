@@ -20,7 +20,7 @@ from app.api.schemas import AnalyzeUrlRequest, ScoutChatRequest
 from app.config import Settings, get_settings
 from app.pipeline.config import PRODUCTION_METRICS
 from app.pipeline.inference import JobAborted
-from app.pipeline.model import build_model, download_model_if_needed, parameter_count
+from app.pipeline.model import build_model, download_model_if_needed, parameter_count, load_verified_weights
 from app.services.analysis_service import AnalysisService
 from app.services.scout.service import ScoutContext, ScoutService
 from app.services.supabase import AuthenticatedUser, SupabaseService
@@ -160,8 +160,8 @@ def _load_model(state: BackendState) -> None:
         else:
             model_path = download_model_if_needed()
 
-        weights = torch.load(model_path, map_location="cpu", weights_only=True)
-        model.load_state_dict(weights)
+        weights = load_verified_weights(model_path)
+        model.load_state_dict(weights, strict=True)
         del weights
         gc.collect()
 
@@ -342,10 +342,10 @@ def create_app(settings: Settings | None = None, load_model_on_startup: bool = F
             except Exception as exc:  # pragma: no cover
                 app_state.model_error = str(exc)
 
-        logger.info("NeuroSentinel backend started (model loads on first request)")
+        logger.info("NeuroSentinel AI backend started (model loads on first request)")
         yield
 
-    app = FastAPI(title="NeuroSentinel Backend", lifespan=lifespan)
+    app = FastAPI(title="NeuroSentinel AI Backend", lifespan=lifespan)
 
     # CORS — only allow the known frontend origins
     from fastapi.middleware.cors import CORSMiddleware

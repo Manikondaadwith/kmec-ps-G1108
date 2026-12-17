@@ -478,13 +478,12 @@ def build_full_report_payload(
             "pattern_alert_level": pattern_alert_level,
             "filter_criteria": {
                 "min_duration_sec": pp_config.get("min_duration"),
-                "min_mean_prob": pp_config.get("min_mean_prob"),
-                "sustained_sec": pp_config.get("sustained_sec"),
-                "sustained_threshold": pp_config.get("sustained_thresh"),
+                "score_threshold": pp_config.get("score_threshold"),
+                "merge_gap_sec": pp_config.get("merge_gap_sec"),
             },
             "reason": "Seizure-like probability spikes were detected but did not meet post-processing criteria "
-                      "(minimum duration, sustained threshold, or mean probability filters). "
-                      "This may indicate brief, sub-threshold, or borderline epileptiform patterns.",
+                      "(refined score threshold, merge gap and minimum duration). "
+                      "These raw probabilities are supplementary model outputs, not a confirmed clinical finding.",
         }
 
     n_ev = len(enriched_events)
@@ -551,8 +550,8 @@ def build_full_report_payload(
             "events_per_hour": inference_result["events_per_hour"],
             "output_domain_shift": inference_result["output_domain_shift"],
             "shift_label": inference_result["shift_label"],
-            "threshold_high": inference_result["threshold_high"],
-            "threshold_low": inference_result["threshold_low"],
+            "score_threshold": inference_result["post_process_config"].get("score_threshold"),
+            "score_kind": inference_result["post_process_config"].get("score_kind"),
             "post_process_config": inference_result["post_process_config"],
         },
         "quality": quality,

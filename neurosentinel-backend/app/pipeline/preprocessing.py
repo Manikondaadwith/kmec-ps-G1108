@@ -98,59 +98,78 @@ def apply_bandpass(data: np.ndarray, fs: float, channels: np.ndarray | None = No
     data[indices] = sosfiltfilt(_get_bandpass_sos(fs), data[indices], axis=1)
 
 
-def robust_normalize(data: np.ndarray, fs: float, seizure_intervals: list[tuple[float, float]] | None = None, channels: np.ndarray | None = None) -> None:
+def filter_guard_samples(fs: float, line_hz: float) -> int:
+    """Empirical filter-edge guard using the research impulse-response rule."""
+    probe = np.zeros(int(180 * fs), dtype=np.float64)
+    center = len(probe) // 2
+    probe[center] = 1.0
+    response = sosfiltfilt(_get_notch_sos(fs, line_hz), probe)
+    if PIPELINE_CONFIG["NOTCH_HARMONICS"] and 2 * line_hz < fs / 2:
+        response = sosfiltfilt(_get_notch_sos(fs, 2 * line_hz), response)
+    response = sosfiltfilt(_get_bandpass_sos(fs), response)
+    mag = np.abs(response)
+    peak = float(mag.max())
+    if not np.isfinite(peak) or peak <= 0:
+        raise ValueError("Cannot determine filter guard")
+    active = np.flatnonzero(mag > peak * 1e-3)
+    if not len(active) or active[0] < 10 * fs or active[-1] >= len(probe) - 10 * fs:
+        raise ValueError("Filter guard exceeded probe bounds")
+    return max(center - int(active[0]), int(active[-1]) - center)
+
+
+def robust_normalize(data: np.ndarray, fs: float, channels: np.ndarray | None = None, guard_samples: int = 0) -> None:
+    """Recording-wise median/IQR scaling, without a label-dependent background."""
     indices = channels if channels is not None else np.arange(data.shape[0])
-    total_samples = data.shape[1]
-    background_mask = np.ones(total_samples, dtype=bool)
-    for onset, offset in seizure_intervals or []:
-        start = max(0, int(onset * fs))
-        end = min(total_samples, int(offset * fs))
-        background_mask[start:end] = False
-    if background_mask.sum() < int(10 * fs):
-        background_mask[:] = False
-        background_mask[: min(total_samples, int(60 * fs))] = True
-    background = data[indices][:, background_mask]
-    q75, q50, q25 = np.percentile(background, [75, 50, 25], axis=1)
-    robust_std = (q75 - q25) / 1.349
-    data[indices] -= q50[:, np.newaxis]
-    data[indices] /= robust_std[:, np.newaxis] + 1e-6
+    end = data.shape[1] - guard_samples
+    if end <= guard_samples:
+        raise ValueError("Recording too short after filter-edge guard")
+    valid = data[indices, guard_samples:end]
+    if not np.isfinite(valid).all():
+        raise ValueError("Non-finite EEG samples")
+    q25, q50, q75 = np.percentile(valid, [25, 50, 75], axis=1)
+    scales = (q75 - q25) / 1.349
+    if not np.isfinite(scales).all() or np.any(scales <= 0) or np.any(scales <= np.median(scales) * 1e-6):
+        raise ValueError("Flat or near-flat observed EEG channel")
+    for i, med, scale in zip(indices, q50, scales):
+        data[i] = (data[i] - med) / scale
 
 
-def extract_windows_vectorised(
-    data: np.ndarray,
-    win: int,
-    stride: int,
-    ch_mask: np.ndarray,
-    amp_threshold: float,
-    skip_artifact_rejection: bool = False,
-) -> tuple[np.ndarray | None, int, int]:
+def scorable_window_mask(data: np.ndarray, channel_mask: np.ndarray, guard: int) -> np.ndarray:
+    """Label-independent upload quality screen; retrospective annotation masks are unavailable."""
+    n = data.shape[1]
+    win, stride = WINDOW_SAMPLES, SEIZURE_STRIDE_SAMPLES
+    count = max(0, (n - win) // stride + 1)
+    valid = np.ones(count, dtype=bool)
+    bad = np.zeros(n, dtype=bool)
+    real = np.flatnonzero(channel_mask)
+    for left in range(0, n, 65536):
+        right = min(n, left + 65536)
+        block = data[real, left:right]
+        bad[left:right] = (~np.isfinite(block)).any(axis=0) | ((np.abs(block) > 20).sum(axis=0) >= 10)
+    edges = np.diff(np.r_[False, bad, False].astype(np.int8))
+    pad = guard + int(round(.25 * PIPELINE_CONFIG["TARGET_FS"]))
+    def exclude(s, e):
+        lo = max(0, (s - win) // stride + 1)
+        hi = min(count, (e + stride - 1) // stride)
+        if hi > lo:
+            valid[lo:hi] = False
+    for s, e in zip(np.flatnonzero(edges == 1), np.flatnonzero(edges == -1)):
+        exclude(max(0, int(s) - pad), min(n, int(e) + pad))
+    if guard:
+        exclude(0, guard)
+        exclude(n - guard, n)
+    return valid
+
+
+def extract_windows_vectorised(data: np.ndarray, win: int, stride: int) -> np.ndarray | None:
     channels, total_samples = data.shape
     if total_samples < win:
-        return None, 0, 0
-
-    n_windows = (total_samples - win) // stride + 1
-    stride0, stride1 = data.strides
-    view = np.lib.stride_tricks.as_strided(
-        data,
-        shape=(n_windows, channels, win),
-        strides=(stride * stride1, stride0, stride1),
-        writeable=False,
-    )
-
-    if skip_artifact_rejection:
-        good_mask = np.ones(n_windows, dtype=bool)
-    else:
-        real_view = view[:, ch_mask, :]
-        peak_amplitude = np.abs(real_view).max(axis=(1, 2))
-        good_mask = peak_amplitude < amp_threshold
-
-    good_window_count = int(good_mask.sum())
-    rejected_window_count = n_windows - good_window_count
-    if good_window_count == 0:
-        return None, 0, rejected_window_count
-
-    windows = view[good_mask].copy().astype(np.float32)
-    return windows, good_window_count, rejected_window_count
+        return None
+    n = (total_samples - win) // stride + 1
+    s0, s1 = data.strides
+    return np.lib.stride_tricks.as_strided(
+        data, shape=(n, channels, win), strides=(stride * s1, s0, s1), writeable=False
+    ).copy().astype(np.float32)
 
 
 def _normalize_electrode(name: str) -> str:
@@ -374,7 +393,14 @@ def preprocess_edf_to_data(edf_path: str) -> tuple[np.ndarray | None, np.ndarray
         real_indices = np.where(channel_mask)[0]
         apply_notch(data, fs, powerline_hz, channels=real_indices)
         apply_bandpass(data, fs, channels=real_indices)
-        robust_normalize(data, fs, seizure_intervals=[], channels=real_indices)
+        guard = filter_guard_samples(fs, powerline_hz)
+        robust_normalize(data, fs, channels=real_indices, guard_samples=guard)
+        scorable = scorable_window_mask(data, channel_mask, guard)
+        metadata["scorable_window_mask"] = scorable.tolist()
+        metadata["scorable_windows"] = int(scorable.sum())
+        metadata["unscorable_windows"] = int((~scorable).sum())
+        metadata["quality_policy"] = "label-independent upload screen"
+        metadata["filter_guard_samples"] = guard
 
         n_windows = max(0, (n_samples - WINDOW_SAMPLES) // SEIZURE_STRIDE_SAMPLES + 1)
         metadata.update(
@@ -408,14 +434,8 @@ def preprocess_any_edf(edf_path: str) -> tuple[np.ndarray | None, np.ndarray, di
     if data is None:
         return None, channel_mask, metadata
 
-    windows, good_window_count, _ = extract_windows_vectorised(
-        data,
-        WINDOW_SAMPLES,
-        SEIZURE_STRIDE_SAMPLES,
-        channel_mask,
-        PIPELINE_CONFIG["AMP_THRESHOLD"],
-        skip_artifact_rejection=True,
-    )
+    windows = extract_windows_vectorised(data, WINDOW_SAMPLES, SEIZURE_STRIDE_SAMPLES)
+    good_window_count = len(windows) if windows is not None else 0
     del data
     gc.collect()
 

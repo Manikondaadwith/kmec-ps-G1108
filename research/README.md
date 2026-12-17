@@ -30,4 +30,4 @@ Training: CHB01–16. Validation: CHB17–20. CHB21 shares a biological particip
 
 The Siena result is a retrospective zero-shot evaluation, not evidence of generalization. Quality screening in the CHB experiment protected annotated seizure intervals. The event scorer is a reconstructed one-to-one matcher with a 30-second tolerance; exact overlap gives identical complete-pipeline counts on the selected subset. The original scorer implementation has not been independently confirmed. Centred smoothing is offline, not real-time detection.
 
-The research and deployed application pipelines are separate until the service has been migrated and validated with the intended checkpoint.
+The repository backend implements the same W19 score transform and event rule and pins the reference checkpoint. Its live-upload quality screen is label-independent rather than the frozen annotation-aware research preprocessing. The hosted service has not yet been migrated or validated.

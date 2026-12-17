@@ -36,7 +36,7 @@ The subset contains two subjects. It was selected after exploratory evaluation; 
 - `docs/`: setup and database documentation.
 - `assets/`: project artwork.
 
-The research pipeline is not yet synchronized with the hosted inference service. The application link is provided for the software prototype, not as a claim that the hosted model reproduces the research metrics.
+The repository backend now implements the offline W19 score refinement and pins the research checkpoint by SHA-256. Hosted inference is not yet migrated or validated. Upload preprocessing uses a label-independent quality screen rather than the frozen annotation-aware CHB-MIT audit sidecars; research metrics are not deployment performance.
 
 ## Getting started
 

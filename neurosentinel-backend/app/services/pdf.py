@@ -1053,7 +1053,7 @@ class _MedicalReportPDF:
                 self._text_block(
                     f"No confirmed seizure events. However, the model flagged {n_win} candidate window(s) "
                     f"with seizure-like probability{max_p_str} that did not meet post-processing criteria "
-                    f"(minimum duration, sustained threshold). Clinical correlation is recommended.",
+                    f"(refined score threshold and minimum duration). Clinical correlation is recommended.",
                     font_size=9,
                 )
             else:

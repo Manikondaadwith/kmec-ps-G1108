@@ -9,9 +9,8 @@ PIPELINE_CONFIG = {
     "NOTCH_Q": 20,
     "NOTCH_HARMONICS": True,
     "WINDOW_SEC": 4,
-    "STRIDE_SEC": 4,
+    "STRIDE_SEC": 1,
     "STRIDE_SZ_SEC": 1,
-    "AMP_THRESHOLD": 5.0,
     "MAX_MISSING_CH": 3,
 }
 
@@ -71,6 +70,8 @@ STRIDE_SAMPLES = int(PIPELINE_CONFIG["STRIDE_SEC"] * PIPELINE_CONFIG["TARGET_FS"
 SEIZURE_STRIDE_SAMPLES = int(PIPELINE_CONFIG["STRIDE_SZ_SEC"] * PIPELINE_CONFIG["TARGET_FS"])
 
 # Do not assign retrospective research metrics to a hosted checkpoint before validation.
+PROJECT_NAME = "NeuroSentinel AI"
+MODEL_NAME = "NeuroSentinel V4 Multi-Representation EEG Fusion Network"
 PRODUCTION_METRICS = {"version": "V4"}
 
 SCOUT_FULL_NAME = "SCOUT — Seizure Clinical Operations & Understanding Tool"
