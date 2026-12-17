@@ -1,0 +1,65 @@
+name: Repository checks
+on:
+  push:
+    paths-ignore:
+      - '**.md'
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    env:
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    strategy:
+      matrix:
+        directory: ['.', 'neurosentinel-backend']
+    defaults:
+      run:
+        working-directory: ${{ matrix.directory }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -r requirements.txt pytest
+      - run: python -m compileall -q app tests
+      - run: python -m pytest -q
+  research:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          python - <<'PY'
+          import json, pathlib
+          for path in pathlib.Path('research').glob('*.ipynb'):
+              notebook = json.loads(path.read_text())
+              for i, cell in enumerate(notebook['cells']):
+                  if cell['cell_type'] == 'code':
+                      compile(''.join(cell['source']), f'{path}:cell{i}', 'exec')
+          print('Research notebook syntax: OK')
+          PY
+      - run: |
+          for name in model inference preprocessing postprocessing config reporting; do
+            cmp "app/pipeline/$name.py" "neurosentinel-backend/app/pipeline/$name.py"
+          done
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: neurosentinel
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: neurosentinel/package-lock.json
+      - run: npm ci
+      - run: npx tsc --noEmit
