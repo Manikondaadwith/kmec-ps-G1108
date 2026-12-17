@@ -1,0 +1,47 @@
+{
+  "assets/figures/system_architecture.png": {
+    "source": "fig_pipeline.png",
+    "sha256": "b502653ef796c969d13126c460e15abdb821ec55f46de3113beee24030aa1dfe",
+    "bytes": 1552506,
+    "dimensions": [
+      1774,
+      887
+    ]
+  },
+  "assets/figures/preprocessing.png": {
+    "source": "fig_preprocess.png",
+    "sha256": "f6a7080d3007d9a80bc455b56fa23ab7fbd1fbd67576448bb8be7c5c30985d74",
+    "bytes": 665292,
+    "dimensions": [
+      2198,
+      340
+    ]
+  },
+  "assets/figures/training_curves.png": {
+    "source": "fig_curves.png",
+    "sha256": "b3eaa452c20e4c981965bd861a4aa87bc3d5fd03e377839044ceaba6ed424b58",
+    "bytes": 278785,
+    "dimensions": [
+      4093,
+      1539
+    ]
+  },
+  "assets/figures/performance_curves.png": {
+    "source": "fig_roc.png",
+    "sha256": "c7c697b52a007af786d217aff57cdbfbbaec3a54d64ad2706b722cb9afe596e0",
+    "bytes": 469692,
+    "dimensions": [
+      3998,
+      2528
+    ]
+  },
+  "assets/figures/confusion_matrix.png": {
+    "source": "fig_cm.png",
+    "sha256": "9ca8975b002dd866ab7cadc594ae40d0310b71448b35ee4dbd45ad9d64fbab16",
+    "bytes": 188079,
+    "dimensions": [
+      2286,
+      1751
+    ]
+  }
+}
