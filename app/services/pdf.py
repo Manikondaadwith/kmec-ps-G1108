@@ -474,7 +474,7 @@ def _narrative_researcher(
 
     parts.append(
         f"Signal quality assessment yielded a grade of {quality_grade} (composite score {quality_score}/1.0). "
-        f"The model version is NeuroSentinel V4 with declared event sensitivity of 73.3% and false-positive rate of 0.98 events per hour. "
+        f"The model architecture is the NeuroSentinel V4 Multi-Representation EEG Fusion Network. Performance of the deployed checkpoint is not independently verified. "
         f"Consider running this file through the pipeline at alternative threshold values to assess detection robustness."
     )
     return " ".join(parts)
@@ -536,7 +536,7 @@ def _build_researcher_recommendations(events: list, missing_channels: list, qual
     recs.append("Attribution method was gradient-based feature importance. Consider SHAP comparison for cross-method validation on flagged segments.")
     if quality_score < 0.7:
         recs.append(f"Signal quality score {quality_score:.3f} is below the 0.7 reliability threshold — flag this recording for model confidence caveat.")
-    recs.append("Consider evaluating this recording against the declared model metrics (sensitivity 73.3%, FP/hr 0.98) as a calibration data point.")
+    recs.append("Review the recording and model output independently; cohort-level metrics are not patient-specific calibration.")
     return recs
 
 
@@ -1210,7 +1210,7 @@ class _MedicalReportPDF:
         # ═══════════════ §7 DECLARED MODEL METRICS ═══════════════
 
         metrics = self.data.get("declared_metrics", {})
-        if isinstance(metrics, dict) and metrics:
+        if isinstance(metrics, dict) and any(k != "version" for k in metrics):
             self._section_header("Declared Model Performance", "§7" if role != "researcher" else "§7a")
             for key, val in metrics.items():
                 if key == "version":
@@ -1235,7 +1235,7 @@ class _MedicalReportPDF:
                 "This output is the result of an automated ML inference pipeline intended for research evaluation and algorithm development only.",
                 "It must not be used for clinical decision-making. All scores, classifications, and spatial attributions are algorithmic estimates.",
                 "Heuristic labels (severity, pattern, focal/generalised) are rule-based approximations and not validated ground-truth annotations.",
-                "The pipeline has been evaluated on CHB-MIT and Siena datasets; performance on out-of-distribution data is not guaranteed.",
+                "The hosted pipeline has not been independently validated for clinical use.",
             ]
             self.pdf.setFont("Helvetica", 7)
             self.pdf.setFillColor(ACCENT_BLUE)

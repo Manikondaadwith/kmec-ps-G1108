@@ -70,16 +70,8 @@ WINDOW_SAMPLES = int(PIPELINE_CONFIG["WINDOW_SEC"] * PIPELINE_CONFIG["TARGET_FS"
 STRIDE_SAMPLES = int(PIPELINE_CONFIG["STRIDE_SEC"] * PIPELINE_CONFIG["TARGET_FS"])
 SEIZURE_STRIDE_SAMPLES = int(PIPELINE_CONFIG["STRIDE_SZ_SEC"] * PIPELINE_CONFIG["TARGET_FS"])
 
-PRODUCTION_METRICS = {
-    "version": "V4 production",
-    "accuracy_pct": 99.55,
-    "macro_f1": 0.979,
-    "event_fp_per_hour": 0.98,
-    "event_sensitivity_pct": 73.3,
-    "detection_latency_seconds": 3.5,
-    "zero_shot_siena_sensitivity_pct": 80.0,
-    "zero_shot_siena_events_per_hour": 1.67,
-}
+# Do not assign retrospective research metrics to a hosted checkpoint before validation.
+PRODUCTION_METRICS = {"version": "V4"}
 
 SCOUT_FULL_NAME = "SCOUT — Seizure Clinical Operations & Understanding Tool"
 

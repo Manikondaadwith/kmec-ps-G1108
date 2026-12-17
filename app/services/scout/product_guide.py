@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from app.pipeline.config import PRODUCTION_METRICS, SCOUT_FULL_NAME
+from app.pipeline.config import SCOUT_FULL_NAME
 
 
 PRODUCT_SNIPPETS = {
@@ -25,9 +25,8 @@ PRODUCT_SNIPPETS = {
     "model": {
         "title": "Model facts",
         "body": (
-            f"The production model is V4 with {PRODUCTION_METRICS['accuracy_pct']}% accuracy, "
-            f"macro F1 {PRODUCTION_METRICS['macro_f1']}, and {PRODUCTION_METRICS['event_fp_per_hour']} false positives per hour "
-            f"at {PRODUCTION_METRICS['event_sensitivity_pct']}% event sensitivity."
+            "The model architecture is the NeuroSentinel V4 Multi-Representation EEG Fusion Network. "
+            "The application does not report unverified performance metrics for the hosted checkpoint."
         ),
     },
     "guardrails": {

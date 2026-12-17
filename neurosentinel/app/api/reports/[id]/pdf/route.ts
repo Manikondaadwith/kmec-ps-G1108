@@ -284,7 +284,7 @@ function buildResearcherNarrative(
     parts.push('No events exceeded the high-confidence detection threshold. The probability trace remained below the event boundary throughout the recording. Consider evaluating threshold sensitivity if the distribution tail warrants scrutiny.')
   }
 
-  parts.push(`Signal quality assessment yielded a grade of ${qualityGrade} (composite score ${qualityScore}/1.0). The model version is NeuroSentinel V4 with declared event sensitivity of 73.3% and false-positive rate of 0.98 events per hour. Consider running this file through the pipeline at alternative threshold values to assess detection robustness.`)
+  parts.push(`Signal quality assessment yielded a grade of ${qualityGrade} (composite score ${qualityScore}/1.0). The model architecture is the NeuroSentinel V4 Multi-Representation EEG Fusion Network. Performance of the deployed checkpoint is not independently verified. Consider running this file through the pipeline at alternative threshold values to assess detection robustness.`)
   return parts.join(' ')
 }
 
@@ -336,7 +336,7 @@ function buildResearcherRecommendations(events: any[], mcList: string[], quality
   }
   recs.push('Attribution method was gradient-based feature importance. Consider SHAP comparison for cross-method validation on flagged segments.')
   if (qualityScore < 0.7) recs.push(`Signal quality score ${qualityScore.toFixed(3)} is below the 0.7 reliability threshold — flag this recording for model confidence caveat.`)
-  recs.push('Consider evaluating this recording against the declared model metrics (sensitivity 73.3%, FP/hr 0.98) as a calibration data point.')
+  recs.push('Review the recording and model output independently; cohort-level metrics are not patient-specific calibration.')
   return recs
 }
 
