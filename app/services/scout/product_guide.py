@@ -26,7 +26,7 @@ PRODUCT_SNIPPETS = {
         "title": "Model facts",
         "body": (
             "The model architecture is the NeuroSentinel V4 Multi-Representation EEG Fusion Network. "
-            "The application does not report unverified performance metrics for the hosted checkpoint."
+            "The current repository uses offline W19 score refinement, a validation-selected score threshold, five-second gap merging and a 15-second minimum duration. The score is not a probability, and detections are not clinical diagnoses. The application does not report unverified hosted performance metrics."
         ),
     },
     "guardrails": {

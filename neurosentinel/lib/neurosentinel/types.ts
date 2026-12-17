@@ -56,6 +56,9 @@ export type ReportJson = {
     events_per_hour?: number
     output_domain_shift?: number
     shift_label?: string
+    score_threshold?: number
+    score_kind?: string
+    // Historical reports may contain probability-scale thresholds.
     threshold_high?: number
     threshold_low?: number
   }

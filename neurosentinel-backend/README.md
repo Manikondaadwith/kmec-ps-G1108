@@ -1,6 +1,6 @@
 # NeuroSentinel AI — backend
 
-FastAPI service for EEG file analysis, report storage, report downloads and notifications. This service is retained for deployment compatibility; the research implementation is documented in [research/README.md](../research/README.md). The hosted checkpoint and inference pipeline have not yet been synchronized with that implementation.
+FastAPI service for EEG file analysis, report storage, report downloads and notifications. This service is retained for deployment compatibility; the research implementation is documented in [research/README.md](../research/README.md). The source implements W19 score refinement and requires the SHA-256-pinned epoch-6 checkpoint. Hosted deployment is a separate step. Set `MODEL_PATH` to the original `epoch_006_checkpoint.pt` for local inference, or provide that artifact in the configured `ml-models` storage bucket. An incompatible checkpoint fails verification.
 
 ## Local setup
 

@@ -291,11 +291,11 @@ export function getReportExplainerOpening(role: ScoutRole, report?: ScoutReportC
   
   if (diagnosticState === 'DETECTED') {
     const eventCount = report?.eventCount ?? 0
-    return `I've analyzed your EEG recording${fileName}. ${eventCount} seizure event${eventCount !== 1 ? 's' : ''} confirmed after post-processing.${risk} I'm preparing a detailed summary for you now.`
+    return `I've analyzed your EEG recording${fileName}. ${eventCount} seizure event${eventCount !== 1 ? 's' : ''} flagged by the model after post-processing.${risk} I'm preparing a detailed summary for you now.`
   }
   
   if (diagnosticState === 'SUSPICIOUS') {
-    return `I've analyzed your EEG recording${fileName}. The model detected suspicious seizure-like patterns, but no events survived post-processing filters — meaning no confirmed seizure events.${risk} I'm preparing a detailed summary for you now.`
+    return `I've analyzed your EEG recording${fileName}. The model detected suspicious seizure-like patterns, but no events survived post-processing filters — meaning no model-detected events.${risk} I'm preparing a detailed summary for you now.`
   }
   
   if (diagnosticState === 'CLEAR') {

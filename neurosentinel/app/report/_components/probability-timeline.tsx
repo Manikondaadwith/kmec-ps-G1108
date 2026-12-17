@@ -307,7 +307,7 @@ export function ProbabilityTimeline({ probabilityTimeline, events = [], threshol
         <div className="absolute top-0 right-0 z-10 flex items-center gap-1.5 rounded-full bg-red-50 px-3 py-1.5 ring-1 ring-red-100">
           <div className="h-1.5 w-1.5 rounded-full bg-red-500 animate-pulse" />
           <span className="text-[9px] font-black text-red-700 uppercase tracking-wider">
-            {events.length} Confirmed Events
+            {events.length} Model-detected Events
           </span>
         </div>
       )}
@@ -376,7 +376,7 @@ export function ProbabilityTimeline({ probabilityTimeline, events = [], threshol
           }
 
           {/* ── Threshold line (PRESERVED) ── */}
-          {typeof thresholdHigh === 'number' ? (
+          {typeof thresholdHigh === 'number' && thresholdHigh >= 0 && thresholdHigh <= 1 ? (
             <ReferenceLine
               y={thresholdHigh}
               stroke="#EF4444"

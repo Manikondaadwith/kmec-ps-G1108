@@ -4,4 +4,4 @@
 - [Backend setup](../neurosentinel-backend/README.md)
 - [Database schema](supabase_schema.sql)
 
-Application deployment instructions will be updated after the research checkpoint and inference pipeline are synchronized.
+See the backend setup for the pinned checkpoint and the [frontend setup](../neurosentinel/README.md) for the web application.

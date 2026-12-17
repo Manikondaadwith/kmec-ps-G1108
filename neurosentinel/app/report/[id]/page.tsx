@@ -501,7 +501,7 @@ export default function ReportPage() {
                   <span className="text-xl">📉</span>
                   <div>
                     <h2 className="text-sm font-black uppercase tracking-widest text-[#1E293B]">Probability Timeline</h2>
-                    <p className="text-[10px] font-bold text-gray-400 uppercase tracking-tight">Temporal signal distribution & thresholding</p>
+                    <p className="text-[10px] font-bold text-gray-400 uppercase tracking-tight">Raw window probabilities and detected events</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
@@ -509,18 +509,18 @@ export default function ReportPage() {
                     <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-red-50 ring-1 ring-red-100">
                       <div className="h-1.5 w-1.5 rounded-full bg-red-500" />
                       <span className="text-[9px] font-black text-red-700 uppercase">
-                        {events.length} Confirmed Event{events.length !== 1 ? 's' : ''}
+                        {events.length} Model-detected Event{events.length !== 1 ? 's' : ''}
                       </span>
                     </div>
                   ) : isSuspicious ? (
                     <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-50 ring-1 ring-amber-100">
                       <div className="h-1.5 w-1.5 rounded-full bg-amber-500" />
-                      <span className="text-[9px] font-black text-amber-700 uppercase">Suspicious Patterns — No Confirmed Events</span>
+                      <span className="text-[9px] font-black text-amber-700 uppercase">Suspicious Patterns — No Model-detected Events</span>
                     </div>
                   ) : (
                     <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 ring-1 ring-emerald-100">
                       <div className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                      <span className="text-[9px] font-black text-emerald-700 uppercase">0 Confirmed Events</span>
+                      <span className="text-[9px] font-black text-emerald-700 uppercase">0 Model-detected Events</span>
                     </div>
                   )}
                 </div>
@@ -528,7 +528,7 @@ export default function ReportPage() {
               <ProbabilityTimeline
                 probabilityTimeline={probabilityTimeline}
                 events={events}
-                thresholdHigh={modelOutputs?.threshold_high}
+                thresholdHigh={modelOutputs?.score_kind ? undefined : modelOutputs?.threshold_high}
               />
             </section>
 

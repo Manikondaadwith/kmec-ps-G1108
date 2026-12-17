@@ -1,8 +1,8 @@
-<![CDATA[# NeuroSentinel — Frontend
+# NeuroSentinel AI — frontend
 
-Next.js 14 (App Router) web app for NeuroSentinel AI — the clinical EEG seizure detection platform.
+Next.js 14 (App Router) web app for NeuroSentinel AI — a research prototype for EEG seizure detection and decision support.
 
-**Live:** [https://neurosentinel.vercel.app](https://neurosentinel.vercel.app)
+**Live:** [https://neuro-sentinel-ai-6vfv.vercel.app](https://neuro-sentinel-ai-6vfv.vercel.app)
 
 ---
 
@@ -41,7 +41,7 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Environment Variables
 
-Copy `.env.example` to `.env.local` and fill in your values. See the root [README](../README.md#frontend--nextjs-vercel) for a description of each variable.
+Copy `.env.example` to `.env.local` and fill in your values. See the root [README](../README.md#getting-started) for a description of each variable.
 
 ---
 
@@ -77,4 +77,4 @@ neurosentinel/
 1. Import the repo to Vercel, set **Root Directory** to `neurosentinel/`.
 2. Add all environment variables from `.env.example` in the Vercel dashboard.
 3. Deploy — Vercel auto-builds on push to `main`.
-]]>
+

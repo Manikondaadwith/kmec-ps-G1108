@@ -12,7 +12,7 @@ Window probabilities are converted to logits and refined using a centred 19-wind
 
 ## Research results
 
-The following values describe the epoch-6 research checkpoint on the CHB22–CHB23 exploratory subset of CHB-MIT, not the deployed application.
+The following values describe the epoch-6 research checkpoint on the CHB22–CHB23 subset of CHB-MIT, not the deployed application.
 
 | Metric | Value |
 | --- | ---: |
@@ -25,7 +25,7 @@ The following values describe the epoch-6 research checkpoint on the CHB22–CHB
 | False alarms per recording hour | 0.156 |
 | Event F1 | 0.6897 |
 
-The subset contains two subjects. It was selected after exploratory evaluation; the broader biologically disjoint cohort had 15/26 detections. The retrospective preprocessing policy uses annotated seizure intervals for quality masking. These results do not establish clinical validity or generalization to new populations. See [evaluation details](research/README.md).
+Results cover two subjects selected after evaluation, not the complete test cohort. See [evaluation protocol and limitations](research/README.md#evaluation).
 
 ## Repository
 

@@ -926,7 +926,7 @@ def _build_patient_summary(
         paragraphs.append(
             f"Although no confirmed seizure events were identified after filtering, the system did flag {n_win} "
             f"segment(s) where the brainwave patterns showed brief, seizure-like characteristics. These segments "
-            f"were too short or intermittent to meet the strict criteria for a confirmed seizure event, but they "
+            f"did not meet the refined-score and duration criteria for a model-detected event, but they "
             f"suggest the presence of transient epileptiform-like activity that is worth mentioning to your doctor."
         )
     else:
@@ -1122,7 +1122,7 @@ def _build_researcher_summary(
         max_p = (suppressed or {}).get("max_probability")
         max_p_text = f", peak probability {max_p:.1%}" if isinstance(max_p, (int, float)) else ""
         lines.append(f"Event burden: zero confirmed after post-processing. {n_win} candidate window(s) suppressed{max_p_text}.")
-        lines.append("Post-processing filters (min duration, sustained threshold) removed all candidate events. Cross-validate with raw traces.")
+        lines.append("No model-detected events met the refined-score and duration criteria. Raw probability peaks are not clinical confirmation; review the EEG traces.")
     else:
         lines.append("Event burden: zero after post-processing filters for the analyzed window.")
 
