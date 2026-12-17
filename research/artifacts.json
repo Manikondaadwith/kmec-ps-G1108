@@ -1,0 +1,30 @@
+{
+  "project": "NeuroSentinel AI",
+  "model": "NeuroSentinel V4 Multi-Representation EEG Fusion Network",
+  "reference_checkpoint": {
+    "filename": "epoch_006_checkpoint.pt",
+    "bytes": 5095625,
+    "sha256": "e4c64e935446b5353f65eb736b3f0e5f19e3636e18c96a52481f8066d669cbda"
+  },
+  "initialization_checkpoint": {
+    "filename": "epoch19_bn_recalibrated_checkpoint.pt",
+    "sha256": "2201f0bf916006ff471265b2520b478c88d41bf5c6c604b51f110d5663c46225"
+  },
+  "postprocessing": {
+    "smoothing_windows": 19,
+    "prominence_windows": 151,
+    "prominence_cap": 2,
+    "scale_floor": 0.45,
+    "base_weight": 0.5,
+    "prominence_weight": 0.5,
+    "threshold": 5.900037386,
+    "merge_gap_seconds": 5,
+    "minimum_duration_seconds": 15
+  },
+  "source_status": {
+    "preprocessing": "extracted from original Colab notebook",
+    "evaluation_figures": "extracted from original Colab notebook",
+    "architecture_ablation": "current Colab source, outputs removed",
+    "training": "recorded configuration and reconstructed replay; exact executed source unavailable"
+  }
+}
