@@ -45,6 +45,8 @@ jobs:
                       compile(''.join(cell['source']), f'{path}:cell{i}', 'exec')
           print('Research notebook syntax: OK')
           PY
+      - run: pip install numpy pandas scipy scikit-learn pytest
+      - run: python -m pytest -q research/tests
       - run: |
           for name in model inference preprocessing postprocessing config reporting; do
             cmp "app/pipeline/$name.py" "neurosentinel-backend/app/pipeline/$name.py"

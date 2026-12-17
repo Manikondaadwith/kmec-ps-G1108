@@ -19,14 +19,17 @@
     "prominence_weight": 0.5,
     "threshold": 5.900037386,
     "merge_gap_seconds": 5,
-    "minimum_duration_seconds": 15
+    "minimum_duration_seconds": 15,
+    "event_matcher": "maximum-cardinality one-to-one, inclusive ±30-second tolerance",
+    "architecture_ablation_matcher": "Frozen half-open assignment protocol retained for resume compatibility"
   },
   "source_status": {
     "preprocessing": "extracted from original Colab notebook",
     "evaluation_figures": "extracted from original Colab notebook",
     "architecture_ablation": "current Colab source, outputs removed",
     "training": "Original completed-run restart-safe Colab cell recovered; earlier and final versions have identical common function/class definitions",
-    "initialization": "Original initialization-stage training and BN calibration cells recovered"
+    "initialization": "Original initialization-stage training and BN calibration cells recovered",
+    "event_matcher": "Recovered historical maximum-cardinality augmenting-path matcher from Untitled0.ipynb cell 142 (zero-based); adapted to per-record tuples, inclusive tolerance boundaries."
   },
   "training_source": {
     "notebook": "Untitled0.ipynb",

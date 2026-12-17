@@ -12,7 +12,7 @@ Model: **NeuroSentinel V4 Multi-Representation EEG Fusion Network** (409,154 tra
 | training.ipynb | Original 15-epoch 8:1 training cell with dynamic hard-negative mining and checkpoint resume |
 | evaluation.ipynb | Frozen prediction replay, metrics and post-processing ablations |
 | evaluation_figures.ipynb | Original selected-cohort evaluation figure code |
-| postprocessing.py | Score refinement and reconstructed event scorer |
+| postprocessing.py | Score refinement and recovered historical event scorer |
 | architecture_ablation.ipynb | Resumable six-epoch architecture comparisons |
 
 Run preprocessing only when the audited mapping, quality, split and annotation sidecars are available. Training and evaluation require the frozen indexes, checkpoint, prediction archives and training-only hard-negative pools. Original storage filenames are preserved for compatibility. These data artifacts are not bundled.
@@ -31,6 +31,6 @@ Training: CHB01–16. Validation: CHB17–20. CHB21 shares a biological particip
 | CHB22–24 | 15/26 | 57.69% |
 | Siena external evaluation | 8/47 | 17.02% |
 
-The Siena result is a zero-shot evaluation and does not establish generalization. Quality screening in the CHB experiment protected annotated seizure intervals. The event scorer is a reconstructed one-to-one matcher with a 30-second tolerance; exact overlap gives identical complete-pipeline counts on the selected subset. The original scorer implementation has not been independently confirmed. Centred smoothing is offline, not real-time detection.
+The Siena result is a zero-shot evaluation and does not establish generalization. Quality screening in the CHB experiment protected annotated seizure intervals. The historical one-to-one maximum-cardinality event matcher (augmenting paths, inclusive 30-second tolerance) is restored in `evaluation.ipynb` and `postprocessing.py`. All primary alarm intervals, event assignments and published post-processing ablation counts reproduce exactly. The raw baseline's median signed onset difference changes from -2.5 to -3.5 seconds relative to the former assignment scorer; this value is not reported in the paper. The in-progress architecture ablation notebook retains its original half-open assignment protocol to preserve checkpoint/resume comparability. Centred smoothing is offline, not real-time detection.
 
 The repository backend implements the same W19 score transform and event rule and pins the reference checkpoint. Its live-upload quality screen is label-independent rather than the frozen annotation-aware research preprocessing. The hosted service has not yet been migrated or validated.

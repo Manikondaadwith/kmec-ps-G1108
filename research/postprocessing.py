@@ -2,7 +2,6 @@
 import numpy as np
 import pandas as pd
 from scipy.ndimage import uniform_filter1d
-from scipy.optimize import linear_sum_assignment
 from sklearn.metrics import confusion_matrix, f1_score, roc_auc_score, average_precision_score, precision_recall_curve
 
 
@@ -52,14 +51,33 @@ def generate_alarms(w, score, threshold, gap, min_duration):
     return [(a,b) for a,b in intervals if b-a>=min_duration]
 
 def match_events(alarms, refs, collar=30.):
-    # Half-open overlap with expanded reference interval; maximum-cardinality one-to-one matching.
-    # Among matchings of equal cardinality, prefer smaller absolute onset difference.
-    if not alarms or not refs: return []
-    a=np.asarray(alarms); g=np.asarray(refs)
-    compatible=(a[:,0,None]<g[None,:,1]+collar)&(a[:,1,None]>g[None,:,0]-collar)
-    cost=np.where(compatible,np.abs(a[:,0,None]-g[None,:,0]),1e12)
-    ai,gi=linear_sum_assignment(cost)
-    return [(int(i),int(j)) for i,j in zip(ai,gi) if compatible[i,j]]
+    """Historical maximum-cardinality matcher, adapted to per-record interval tuples.
+
+    Source: Untitled0.ipynb, cell 142 (zero-based); inclusive tolerance boundaries.
+    Input order resolves ties; no onset-distance optimization is applied.
+    """
+    adjacency = []
+    for start, end in alarms:
+        choices = []
+        for ei, (onset, offset) in enumerate(refs):
+            if end >= float(onset) - collar and start <= float(offset) + collar:
+                choices.append(ei)
+        adjacency.append(choices)
+    event_to_alarm = {}
+
+    def augment(ai, seen):
+        for ei in adjacency[ai]:
+            if ei in seen:
+                continue
+            seen.add(ei)
+            if ei not in event_to_alarm or augment(event_to_alarm[ei], seen):
+                event_to_alarm[ei] = ai
+                return True
+        return False
+
+    for ai in range(len(alarms)):
+        augment(ai, set())
+    return [(ai, ei) for ei, ai in event_to_alarm.items()]
 
 def event_metrics(records,scores,t,gap,min_duration,collar=30.,details=False,*,ground_truth,recording_hours):
     tp=fp=ng=na=0; delays=[]; alarm_rows=[]; event_rows=[]
